@@ -1,4 +1,4 @@
-# H5P.FindOnMap 1.6.61
+# H5P.FindOnMap
 
 [English](#english) · [Eesti](#eesti)
 
