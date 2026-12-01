@@ -1,0 +1,350 @@
+.h5p-findonmap {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #1b2a38;
+}
+.h5p-findonmap .fom-root {
+  padding: 0.6em;
+}
+.h5p-findonmap .fom-description {
+  margin-bottom: 0.5em;
+  font-size: 1.25em;
+  font-weight: 600;
+}
+.h5p-findonmap .fom-empty {
+  padding: 2em 1em;
+  text-align: center;
+  color: #6b7785;
+  font-style: italic;
+}
+.h5p-findonmap .fom-chips {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  margin: 0 0 0.35em;
+}
+.h5p-findonmap .fom-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.35em;
+}
+.h5p-findonmap .fom-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  line-height: 1.2;
+  border: 1px solid #b8c5d1;
+  border-radius: 0.7em 0.7em 0 0;
+  background: #e8eef5;
+  padding: 0.55em 0.85em;
+  gap: 0.45em;
+  font-size: 1em;
+  cursor: pointer;
+  color: #4a5a68;
+}
+.h5p-findonmap .fom-chip-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  background: #1f6fb5;
+  color: #fff;
+  font-size: 0.82em;
+  font-weight: 600;
+  flex: none;
+}
+.h5p-findonmap .fom-chip-prog {
+  color: #4a5a68;
+}
+.h5p-findonmap .fom-chip-counts {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1.5px solid #e8eef5;
+  border-radius: 0.5em;
+  overflow: hidden;
+  font-size: 0.9em;
+  font-weight: 600;
+}
+.h5p-findonmap .fom-chip-ok {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid #e8eef5;
+  border-radius: 0.5em;
+  background: #deceff66;
+  color: #134ea0;
+  padding: 0.05em 0.4em;
+}
+.h5p-findonmap .fom-chip-no {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid #e8eef5;
+  border-radius: 0.5em;
+  background: #ffb3b366;
+  color: #bf0000;
+  padding: 0.05em 0.4em;
+}
+.h5p-findonmap .fom-chip:hover:not(:disabled) {
+  background: #dde6f0;
+}
+.h5p-findonmap .fom-chip-active {
+  background: #fff;
+  color: #14497c;
+  font-weight: 600;
+  box-shadow: 0 -2px 0 #1f6fb5 inset;
+}
+.h5p-findonmap .fom-chip-found {
+  background: #b3ffb7;
+  border-color: #5ba960;
+  color: #2e7d32;
+}
+.h5p-findonmap .fom-chip-failed {
+  background: #ffd1d1;
+  border-color: #ff3838;
+  color: #aa1a1a;
+}
+.h5p-findonmap .fom-chip:disabled {
+  cursor: default;
+}
+.h5p-findonmap .fom-prompt {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid #c5cdd6;
+  border-radius: 0.7em;
+  border-top-left-radius: 0;
+  background: #f5f7fa;
+  padding: 0.8em 1em;
+  margin: 0 0 0.6em;
+  min-height: 1.4em;
+}
+.h5p-findonmap .fom-prompt-text:empty,
+.h5p-findonmap .fom-result:empty {
+  display: none;
+}
+.h5p-findonmap .fom-prompt-text {
+  font-size: 1.1em;
+  font-weight: 600;
+  color: #14497c;
+}
+.h5p-findonmap .fom-end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin-top: 0.5em;
+}
+.h5p-findonmap .fom-task-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-left: 1.2em;
+  align-self: center;
+}
+.h5p-findonmap .fom-map {
+  position: relative;
+  border: 1px solid #c5cdd6;
+  border-radius: 0.4em;
+  overflow: hidden;
+}
+.h5p-findonmap .fom-map-inner {
+  position: relative;
+  width: 100%;
+}
+.h5p-findonmap .fom-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.h5p-findonmap .fom-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.h5p-findonmap .fom-shape {
+  stroke-width: 3;
+  pointer-events: none;
+}
+.h5p-findonmap circle.fom-shape.fom-correct {
+  fill: rgba(222, 206, 255, 0.2);
+  stroke: #218de4;
+}
+.h5p-findonmap polyline.fom-shape.fom-correct {
+  fill: none;
+  stroke: #218de4;
+}
+.h5p-findonmap polygon.fom-shape.fom-correct {
+  fill: rgba(222, 206, 255, 0.2);
+  stroke: #218de4;
+}
+.h5p-findonmap circle.fom-shape.fom-solution {
+  fill: rgba(31, 111, 181, 0.75);
+  stroke: #1f6fb5;
+}
+.h5p-findonmap polyline.fom-shape.fom-solution {
+  fill: none;
+  stroke: #1f6fb5;
+}
+.h5p-findonmap polygon.fom-shape.fom-solution {
+  fill: rgba(31, 111, 181, 0.15);
+  stroke: #1f6fb5;
+}
+.h5p-findonmap .fom-label-layer {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.h5p-findonmap .fom-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 1.05em;
+  font-weight: 600;
+  color: #1b2a38;
+  text-align: center;
+  line-height: 1.15;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: -2px -2px 3px #fff, 2px -2px 3px #fff, -2px 2px 3px #fff,
+    2px 2px 3px #fff, 0 0 4px #fff, 0 0 5px #fff;
+}
+.h5p-findonmap .fom-label-above {
+  transform: translate(-50%, -130%);
+}
+.h5p-findonmap .fom-miss line {
+  stroke: #c62828;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.h5p-findonmap .fom-miss {
+  animation: fom-fade 0.9s ease-out forwards;
+}
+@keyframes fom-fade {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+.h5p-findonmap .fom-progress {
+  color: #4a5a68;
+  font-size: 0.95em;
+}
+.h5p-findonmap .fom-feedback-correct {
+  color: #2e7d32;
+  font-weight: 600;
+}
+.h5p-findonmap .fom-feedback-wrong {
+  color: #b34040;
+  font-weight: 600;
+}
+.h5p-findonmap .fom-feedback-neutral {
+  color: #4a5a68;
+}
+.h5p-findonmap .fom-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin-top: 0.6em;
+}
+.h5p-findonmap .fom-button {
+  border: none;
+  border-radius: 0.5em;
+  background: #1f6fb5;
+  color: #fff;
+  font-size: 1em;
+  padding: 0.5em 1.4em;
+  cursor: pointer;
+}
+.h5p-findonmap .fom-button:hover {
+  background: #185a93;
+}
+.h5p-findonmap .fom-button-primary {
+  background: #1f6fb5;
+  color: #fff;
+}
+.h5p-findonmap .fom-button-primary:hover {
+  background: #185a93;
+}
+.h5p-findonmap .fom-button-secondary {
+  background: #e7ecf1;
+  color: #1b2a38;
+  border: 1px solid #c5cdd6;
+}
+.h5p-findonmap .fom-button-secondary:hover {
+  background: #d8e1ea;
+}
+.h5p-findonmap .fom-button:focus-visible {
+  outline: 3px solid #8fc1ec;
+  outline-offset: 2px;
+}
+.h5p-findonmap .fom-result {
+  margin-top: 0;
+  font-size: 1.1em;
+  font-weight: 600;
+  color: #14497c;
+}
+@media (prefers-reduced-motion: reduce) {
+  .h5p-findonmap .fom-miss {
+    animation: none;
+  }
+}
+.h5p-findonmap .fom-task-progress {
+  font-size: 0.92em;
+  color: #4a5a68;
+  margin: -0.2em 0 0.4em;
+}
+.h5p-findonmap .fom-prompt p {
+  margin: 0;
+}
+.h5p-findonmap .fom-chip-skip {
+  margin-left: 1.2em;
+  border-style: dashed;
+  border-radius: 0.7em;
+  color: #4a5a68;
+}
+.h5p-findonmap .fom-chip-skip:hover {
+  background: #f1f4f7;
+}
+
+.h5p-findonmap .fom-cursor-feedback {
+  position: absolute;
+  transform: translate(-50%, -130%);
+  padding: 0.25em 0.6em;
+  border-radius: 0.3em;
+  font-size: 0.85em;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 5;
+  background: #eceff1;
+  border: 1px solid #cfd8dc;
+  color: #33414e;
+  animation: fom-cursor-fade 1.1s ease-out forwards;
+}
+.h5p-findonmap .fom-cursor-feedback-correct {
+  color: #2e7d32;
+}
+.h5p-findonmap .fom-cursor-feedback-wrong {
+  color: #c62828;
+}
+@keyframes fom-cursor-fade {
+  0% { opacity: 0; transform: translate(-50%, -100%); }
+  15% { opacity: 1; transform: translate(-50%, -130%); }
+  80% { opacity: 1; transform: translate(-50%, -130%); }
+  100% { opacity: 0; transform: translate(-50%, -150%); }
+}
+
+.h5p-findonmap .fom-label-box {
+  background: #ffffff;
+  border: 2px solid #777;
+  border-radius: 0.35em;
+  padding: 0.15em 0.45em;
+  color: #1b2a38;
+  font-weight: 500;
+  text-shadow: none;
+}
